@@ -1,0 +1,271 @@
+/* =========================================================================
+   GLOBAL STYLES — React UI (halaman Pilih Pet + toolbar game).
+   Game di dalam canvas Phaser tidak memakai CSS ini sama sekali.
+   ========================================================================= */
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #242333;
+  font-family: ui-rounded, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #fff6e3;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+.app-shell {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+}
+
+/* ---------- Halaman Pilih Pet ---------- */
+
+.pet-select-page {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 16px 24px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #4a2f28 0%, #2d1e1a 55%),
+    #2d1e1a;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.pet-select-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 244, 224, 0.1);
+  border: 2px solid rgba(255, 229, 156, 0.35);
+  border-radius: 18px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.pet-select-header h1 {
+  margin: 0;
+  font-size: clamp(22px, 4.5vw, 32px);
+  letter-spacing: 0.02em;
+  color: #ffe59c;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.pet-select-header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 246, 227, 0.82);
+  max-width: 52ch;
+}
+
+.pet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .pet-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pet-card {
+  appearance: none;
+  border: 2px solid rgba(255, 244, 224, 0.16);
+  background: linear-gradient(180deg, rgba(255, 244, 224, 0.09), rgba(255, 244, 224, 0.04));
+  border-radius: 16px;
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  cursor: pointer;
+  color: #fff6e3;
+  font: inherit;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.pet-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 229, 156, 0.55);
+}
+
+.pet-card:active {
+  transform: translateY(0);
+}
+
+.pet-card.is-selected {
+  border-color: #ffd84d;
+  background: linear-gradient(180deg, rgba(255, 216, 77, 0.22), rgba(255, 216, 77, 0.08));
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(255, 216, 77, 0.35);
+}
+
+.pet-card-sprite {
+  display: block;
+  line-height: 0;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.3));
+}
+
+.pet-preview-canvas {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+.pet-card-emoji {
+  font-size: 18px;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.pet-card-name {
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff8e8;
+}
+
+.pet-card-species {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd84d;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pet-card-tagline {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: rgba(255, 246, 227, 0.78);
+  min-height: 2.6em;
+}
+
+.pet-card-check {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 244, 224, 0.12);
+  color: rgba(255, 246, 227, 0.85);
+}
+
+.pet-card.is-selected .pet-card-check {
+  background: #ffd84d;
+  color: #2e1b17;
+}
+
+.pet-select-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .pet-select-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.selected-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 244, 224, 0.08);
+  border: 2px solid rgba(255, 244, 224, 0.14);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.selected-summary strong {
+  display: block;
+  font-size: 15px;
+  color: #ffe59c;
+}
+
+.selected-summary span {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 246, 227, 0.8);
+  margin-top: 2px;
+}
+
+.btn-primary {
+  appearance: none;
+  border: 2px solid #2e1b17;
+  background: #ffd84d;
+  color: #2e1b17;
+  font: inherit;
+  font-weight: 900;
+  font-size: 16px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #2e1b17;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #2e1b17;
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #2e1b17;
+}
+
+.btn-ghost {
+  appearance: none;
+  border: 2px solid rgba(255, 244, 224, 0.35);
+  background: rgba(46, 27, 23, 0.72);
+  color: #fff6e3;
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}
+
+.btn-ghost:active {
+  transform: translateY(1px);
+}
+
+/* Supabase/auth and social UI layers; the Phaser renderer remains untouched. */
+.loading-screen,.auth-page,.feature-page{width:100%;height:100%;background:#0d1620;color:#fff6e3;font-family:"Silkscreen","Press Start 2P",monospace}.loading-screen{display:grid;place-items:center;color:#ffe066}.auth-page{display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 15%,#4a2f28,#0d1620 70%)}.auth-card{width:min(420px,100%);padding:30px 24px;background:rgba(27,43,58,.95);border:3px solid #ffe066;box-shadow:8px 8px 0 #071018;text-align:center}.auth-pixel{font-size:42px;color:#ffe066}.auth-card h1{margin:8px 0;color:#ffe066;letter-spacing:3px}.auth-card p{color:#9fb3c8;font-size:11px;margin-bottom:24px}.auth-card form{display:grid;gap:14px;text-align:left}.auth-card label{font-size:10px;color:#9fb3c8}.auth-card input,.chat-form input{width:100%;margin-top:6px;padding:12px;background:#0d1620;border:2px solid #527089;color:#fff6e3;font:inherit;outline:none}.auth-card input:focus,.chat-form input:focus{border-color:#ffe066}.auth-card .btn-primary{width:100%;border-radius:0;box-shadow:4px 4px 0 #071018}.auth-error,.feature-error{color:#ff7a8a;font-size:10px;line-height:1.5}.auth-switch{border:0;background:none;color:#7fe7ff;font:inherit;font-size:10px;margin-top:20px;cursor:pointer}.feature-page{padding:16px;overflow:auto}.feature-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #527089;padding-bottom:14px}.feature-header h1{font-size:14px;color:#ffe066;margin:0}.feature-header span{font-size:9px;color:#9fb3c8}.pixel-button{border:2px solid #ffe066;background:transparent;color:#ffe066;padding:9px 10px;font:inherit;font-size:10px;cursor:pointer}.leaderboard-list{max-width:720px;margin:18px auto}.leader-row{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:13px 12px;margin-bottom:5px;background:#1b2b3a;border-left:3px solid #527089;font-size:11px}.leader-row b{color:#ffe066}.leader-row small{color:#7fe7ff;font-size:9px}.leader-row.is-me{background:#453d20;border-left-color:#ffe066}.empty-state{color:#9fb3c8;text-align:center;font-size:11px}.chat-list{max-width:720px;margin:16px auto;min-height:60vh}.chat-message{display:flex;gap:10px;padding:10px;border-bottom:1px solid rgba(159,179,200,.18);font-size:11px}.chat-message b{color:#ffe066}.chat-message span{color:#fff6e3;overflow-wrap:anywhere}.chat-form{max-width:720px;margin:auto;display:flex;gap:8px}.chat-form input{margin:0}.chat-form .pixel-button{flex:0 0 auto}.bottom-dock{position:absolute;z-index:15;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;align-items:end;gap:4px;padding:5px 7px;background:rgba(13,22,32,.78);border:1px solid rgba(255,224,102,.3);backdrop-filter:blur(3px)}.bottom-dock button{min-width:45px;border:0;background:transparent;color:#9fb3c8;font:inherit;font-size:8px;cursor:pointer}.bottom-dock button.is-active,.bottom-dock button:hover{color:#ffe066}.dock-icon{display:block;font-size:19px;line-height:1.1;margin-bottom:3px}.game-user-label{position:absolute;z-index:11;top:10px;left:50%;transform:translateX(-50%);color:#ffe066;font:700 10px "Silkscreen","Press Start 2P",monospace;text-shadow:1px 1px #0d1620}.photo-gallery{display:flex;gap:8px;overflow:auto;padding:10px 16px;height:74px}.photo-gallery button{position:relative;flex:0 0 54px;height:54px;padding:0;border:1px solid #527089;background:#000}.photo-gallery img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}.photo-gallery span{position:absolute;right:0;top:0;background:#0d1620;color:#ff7a8a;padding:1px 4px}

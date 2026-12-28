@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "TPets - Teman Bermain Virtual Pet",
+  "short_name": "TPets",
+  "description": "Game virtual pet interaktif untuk dimainkan langsung di browser.",
+  "lang": "id-ID",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#2d1e1a",
+  "theme_color": "#2d1e1a",
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
