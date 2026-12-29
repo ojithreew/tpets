@@ -156,6 +156,20 @@ export default function AuthPage({ onAuthenticated }) {
           </div>
         </div>
       </section>
+<div className="absolute bottom-4 left-0 right-0 text-center">
+  <p className="text-[10px] md:text-xs text-[#777777] tracking-wide">
+    Want to know more? Visit the developer on{' '}
+    <a
+      href="https://github.com/ojithreew"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-[#e5e5e5] font-bold underline underline-offset-4 decoration-[#555555]
+        hover:text-white hover:decoration-white transition-colors"
+    >
+      GitHub
+    </a>
+  </p>
+</div>
     </main>
   );
 }
